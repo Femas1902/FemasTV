@@ -1,0 +1,291 @@
+/* FEMAS TV — 1920 × 1080, mit AVPlay-Fenster und dauerhafter Navigation. */
+button { font-family: inherit; cursor: pointer; }
+.wordmark, .panel-brand, .sb-brand { text-shadow: none; animation: none; -webkit-animation: none; }
+.wordmark { font-size: 104px; letter-spacing: -5px; margin: 12px 0 16px; }
+.wordmark span, .sb-brand > span { color: #f3c56b; }
+.eyebrow { font-size: 20px; font-weight: 700; letter-spacing: 4px; color: #a4b5ba; }
+.screen { background: #101c21; background-image: none; }
+.login-box { left: 136px; top: 80px; width: 720px; }
+.login-lead { margin: 0 0 30px; color: #c5d0d3; font-size: 30px; }
+.field { margin-bottom: 20px; }
+.field span { font-size: 24px; }
+.field input { height: 76px; font-size: 32px; border: 2px solid #3a4c54; border-radius: 12px; }
+.field.is-focus input, .field input:focus { box-shadow: 0 0 0 4px rgba(243,197,107,.16); }
+.btn { height: 72px; line-height: 66px; border-width: 2px; border-radius: 12px; font-size: 28px; background: transparent; }
+.btn.is-focus { box-shadow: 0 0 0 4px rgba(243,197,107,.15); }
+.login-secondary { display: block; width: 100%; text-align: center; color: #a4b5ba; background: transparent; border: 2px solid transparent; border-radius: 10px; font-size: 24px; height: 60px; margin-top: 8px; }
+.login-secondary.is-focus { border-color: #f3c56b; color: #f3c56b; }
+.btn-secondary { font-size: 26px; color: #c9d4d8; }
+.login-error { font-size: 24px; margin-top: 18px; min-height: 32px; }
+.login-server { font-size: 20px; }
+.login-story { position: absolute; left: 1050px; top: 160px; width: 700px; height: 660px; padding: 80px 0 0 72px; border-left: 1px solid #34464e; }
+.login-story h2 { font-size: 84px; letter-spacing: -3px; line-height: 1.1; margin-top: 40px; }
+.login-story > p:not(.eyebrow) { margin-top: 34px; font-size: 30px; line-height: 1.6; color: #a4b5ba; }
+.source-labels { margin-top: 55px; }
+.source-labels span { display: inline-block; margin-right: 26px; font-size: 18px; letter-spacing: 2px; color: #f3c56b; }
+#sidebar { width: 312px; height: 996px; border-right: 1px solid #2a3b43; box-shadow: none; background: #0b1418; }
+.sb-brand { height: 154px; padding: 32px 0 0 32px; line-height: 60px; font-size: 40px; letter-spacing: -2px; }
+.sb-brand small { display: block; font-size: 14px; line-height: 24px; letter-spacing: 3px; font-weight: 400; color: #91a4ac; }
+.sb-list { top: 154px; bottom: 112px; padding: 0 16px; }
+.row-cat { font-size: 25px; padding-left: 18px; padding-right: 50px; border-radius: 10px; }
+.row-cat .count { right: 14px; font-size: 20px; }
+.row-cat .src { display: block; margin-left: 0; line-height: 16px; font-size: 12px; letter-spacing: 2px; }
+.row-lib .name { padding-top: 10px; line-height: 28px; }
+.row-lib .name:before { display: none; }
+.row.is-sel { background: #1c3038; box-shadow: inset 3px 0 0 #f3c56b; }
+.row.is-focus { box-shadow: none; }
+.sb-settings { left: 20px; right: 20px; bottom: 24px; height: 62px; line-height: 58px; font-size: 25px; padding-left: 20px; border-width: 1px; }
+.g-head { left: 360px; top: 30px; width: 824px; height: 74px; }
+.panel-brand { display: block; font-size: 15px; line-height: 24px; letter-spacing: 3px; color: #a4b5ba; }
+.g-group { display: block; margin-left: 0; max-width: 680px; overflow: hidden; text-overflow: ellipsis; font-size: 28px; line-height: 42px; color: #f3f5f2; }
+.clock { position: absolute; right: 0; top: 10px; font-size: 28px; }
+.g-info { left: 360px; top: 130px; width: 824px; height: 298px; }
+.gi-chan { height: 36px; line-height: 36px; font-size: 23px; }
+.gi-chan img { height: 28px; max-width: 70px; }
+.gi-title { font-size: 48px; margin-top: 12px; max-height: 110px; letter-spacing: -1.5px; }
+.gi-time { font-size: 23px; margin-top: 14px; }
+.gi-time .progress { width: 150px; margin-left: 14px; height: 5px; }
+.gi-desc { font-size: 25px; line-height: 1.4; color: #b7c5c9; margin-top: 16px; }
+.gi-empty { font-size: 28px; }
+.g-preview { border-width: 3px; border-color: #34464e; border-radius: 14px; }
+.g-preview.is-live { border-color: #5b7984; }
+.g-preview-empty { margin-top: 125px; font-size: 32px; line-height: 1.5; }
+.g-preview-empty span { font-size: 22px; color: #91a4ac; }
+.g-body { left: 336px; width: 1584px; border-top: 1px solid #34464e; background: #101c21; box-shadow: -24px 0 0 #101c21; }
+.g-times, .g-rows, .g-row, .g-list { width: 1584px; }
+.g-times { background: #101c21; }
+.g-times .t-day { left: 24px; font-size: 22px; }
+.g-times .t-mark { font-size: 22px; border-left-color: #2a3b43; }
+.g-ch { width: 344px; padding-left: 118px; padding-right: 24px; background: #101c21; border-right: 1px solid #34464e; }
+.g-ch .num { left: 12px; width: 30px; font-size: 21px; }
+.g-ch .logo { left: 56px; width: 48px; }
+.g-ch .logo img { max-width: 48px; max-height: 40px; }
+.g-ch .name { font-size: 26px; }
+.g-ch .star { right: 10px; font-size: 17px; }
+.g-row { border-bottom: 1px solid #24343c; }
+.g-row.is-cur .g-ch { background: #1c3038; box-shadow: inset 3px 0 0 #f3c56b; }
+.prog { top: 7px; height: 66px; border-radius: 9px; padding-top: 7px; }
+.prog .p-title { font-size: 25px; }
+.prog .p-time { font-size: 19px; color: #b0bec4; }
+.prog.is-focus { box-shadow: none; }
+.prog.is-focus .p-time { color: #384134; }
+.g-now { width: 2px; opacity: .7; }
+.live-tag { background: #27413b; color: #b6dbc1; border-radius: 6px; font-size: 17px; padding: 0 10px; height: 28px; line-height: 28px; margin-left: 12px; }
+.g-list { background: #0b1418; padding: 16px 24px 0; }
+.lrow { border-radius: 10px; padding-right: 180px; }
+.lrow.is-focus { box-shadow: none; }
+.lrow.is-sel { background: #1c3038; box-shadow: inset 3px 0 0 #f3c56b; }
+.gi-media { padding-left: 0; height: 298px; }
+.gi-poster { display: none; }
+.gi-btns { margin-top: 18px; }
+.gi-btns .btn { height: 58px; line-height: 54px; font-size: 24px; padding: 0 24px; margin-right: 12px; }
+.is-library .gi-title { font-size: 44px; max-height: 100px; }
+.is-library .gi-desc { font-size: 23px; margin-top: 12px; -webkit-line-clamp: 2; }
+.is-library .g-preview { visibility: hidden; }
+/* Das Schattenfenster bleibt aktiv: AVPlay darf die Oberfläche nicht durchscheinen. */
+.is-library .g-top { background: #101c21; }
+.library-visual { position: absolute; left: 1236px; top: 40px; width: 640px; height: 360px; background: #0b1418; border: 1px solid #34464e; border-radius: 14px; overflow: hidden; z-index: 3; }
+.library-visual img { width: 100%; height: 100%; object-fit: contain; }
+.library-visual p { margin: 120px 30px 0; text-align: center; color: #c8d5d9; font-size: 32px; }
+.library-visual p span { display: block; font-size: 22px; color: #91a4ac; margin-top: 12px; }
+.panel-foot { border-top-width: 1px; padding-left: 360px; font-size: 21px; }
+.hint { margin-right: 24px; }
+.key { font-size: 19px; margin-right: 10px; height: 34px; line-height: 30px; border-width: 1px; }
+.key-red, .key-green, .key-blue { width: 15px; min-width: 15px; height: 15px; vertical-align: 0; }
+#settings { background: rgba(3,10,14,.88); }
+.settings-box { top: 70px; padding: 38px 50px; width: 1000px; margin-left: -500px; border-radius: 20px; }
+.settings-title { font-size: 42px; margin-bottom: 18px; }
+.info { font-size: 24px; margin-bottom: 20px; }
+.info dt, .info dd { line-height: 40px; }
+#settings-list .btn-wide { font-size: 25px; }
+#opts { padding-top: 52px; }
+.op-title { font-size: 40px; }
+.op-row { font-size: 27px; }
+.op-row .op-val { font-size: 24px; }
+.op-note { font-size: 22px; }
+.vod-progress { width: 940px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; -webkit-animation: none !important; } }
+
+/* Startseite: drei IPTV-Bereiche, darunter die beiden NAS-Bibliotheken. */
+.home-head { position: absolute; left: 120px; top: 48px; right: 120px; height: 70px; }
+.home-brand { font-size: 48px; font-weight: 700; letter-spacing: -2px; }
+.home-brand span { color: #f3c56b; }
+.home-head-right { position: absolute; right: 0; top: 8px; color: #a4b5ba; font-size: 27px; }
+.home-head-right button { height: 52px; padding: 0 24px; margin-left: 30px; border: 1px solid #34464e; border-radius: 10px; background: transparent; color: #c8d5d9; font-size: 23px; }
+.home-intro { position: absolute; left: 120px; top: 164px; }
+.home-intro .eyebrow { font-size: 17px; letter-spacing: 3px; }
+.home-intro h1 { font-size: 62px; letter-spacing: -2px; margin-top: 12px; line-height: 1.15; }
+.home-section-label { position: absolute; left: 120px; top: 298px; font-size: 17px; letter-spacing: 3px; color: #91a4ac; }
+.home-nas-label { top: 658px; }
+.home-primary, .home-nas { position: absolute; left: 120px; width: 1680px; display: -webkit-flex; display: flex; }
+.home-primary { top: 338px; }
+.home-nas { top: 698px; }
+.home-tile { display: block; position: relative; -webkit-flex-shrink: 0; flex-shrink: 0; width: 544px; height: 262px; padding: 30px 34px; margin-right: 24px; border: 2px solid #34464e; border-radius: 18px; background: #16272e; color: #f3f5f2; text-align: left; }
+.home-tile:last-child { margin-right: 0; }
+.home-tile.is-focus { border: 3px solid #f3c56b; background: #20353d; box-shadow: 0 0 0 6px rgba(243,197,107,.1); }
+.home-source { position: absolute; left: 34px; top: 28px; font-size: 17px; font-weight: 700; letter-spacing: 3px; color: #b5c7cd; }
+.home-number { position: absolute; right: 30px; top: 24px; font-size: 26px; color: #759099; }
+.home-title { position: absolute; left: 34px; bottom: 74px; font-size: 48px; font-weight: 700; letter-spacing: -1px; }
+.home-description { position: absolute; left: 34px; right: 20px; bottom: 32px; font-size: 23px; color: #a4b5ba; white-space: nowrap; }
+.home-tile.is-focus .home-source { color: #f3c56b; }
+.home-tile.is-unavailable { opacity: .5; }
+.home-nas .home-tile { width: 544px; height: 216px; background: #112127; }
+.home-nas .home-title { font-size: 40px; bottom: 70px; }
+.home-nas .home-tile.is-focus { background: #20353d; }
+.home-foot { position: absolute; left: 120px; bottom: 52px; font-size: 22px; color: #91a4ac; }
+.home-foot span { margin-left: 40px; color: #c8d5d9; }
+.sb-home { position: absolute; left: 20px; top: 146px; width: 272px; height: 56px; text-align: left; padding-left: 18px; color: #c8d5d9; font-size: 23px; border: 1px solid #34464e; border-radius: 10px; background: transparent; }
+.sb-home.is-focus { color: #152026; background: #f3c56b; border-color: #f3c56b; }
+.sb-list { top: 220px; }
+
+/* Film-/Seriencover; Episoden und Anbieterkategorien bleiben kompakte Listen. */
+.g-list.cover-grid { padding: 18px 24px; white-space: nowrap; }
+.cover-card.lrow { display: inline-block; vertical-align: top; position: relative; width: 288px; height: 520px; margin-right: 24px; padding: 0; line-height: normal; border-radius: 12px; background: transparent; color: #f3f5f2; overflow: hidden; }
+.cover-card.lrow:last-child { margin-right: 0; }
+.cover-art { position: relative; width: 288px; height: 414px; overflow: hidden; border-radius: 12px; background: #203039; border: 2px solid #34464e; }
+.cover-art img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-empty { position: absolute; left: 24px; right: 24px; top: 45%; text-align: center; white-space: normal; line-height: 1.4; font-size: 23px; color: #a4b5ba; }
+.cover-name { display: block; margin: 14px 12px 0; font-size: 26px; font-weight: 700; line-height: 32px; overflow: hidden; text-overflow: ellipsis; }
+.cover-meta { display: block; margin: 7px 12px 0; font-size: 21px; line-height: 28px; color: #a4b5ba; }
+.cover-card.lrow.is-focus { background: #20353d; color: #f3f5f2; box-shadow: none; }
+.cover-card.lrow.is-focus .cover-art { border: 4px solid #f3c56b; }
+.cover-card.lrow.is-focus .cover-name { color: #f3c56b; }
+.cover-card.lrow.is-sel { background: #16272e; box-shadow: none; }
+.cover-card.lrow.is-sel .cover-art { border-color: #f3c56b; }
+.cover-badge { position: absolute; left: 14px; top: 14px; max-width: 250px; padding: 7px 12px; border-radius: 6px; background: rgba(11,20,24,.92); color: #f3c56b; font-size: 19px; }
+.cover-progress { position: absolute; bottom: 12px; left: 12px; right: 12px; height: 4px; background: #34464e; border-radius: 2px; overflow: hidden; }
+.cover-progress i { display: block; height: 100%; background: #f3c56b; }
+
+.brand-icon { display: inline-block; width: 56px; height: 56px; margin-right: 14px; vertical-align: -10px; }
+.wordmark .brand-icon { width: 96px; height: 96px; margin-right: 22px; vertical-align: -12px; }
+.sb-brand { font-size: 32px; letter-spacing: -1.5px; }
+.sb-brand .brand-icon { width: 44px; height: 44px; margin-right: 10px; vertical-align: -10px; }
+#panel:not(.is-library) .g-top { height: 530px; }
+#panel:not(.is-library) .g-head, #panel:not(.is-library) .g-info { width: 668px; }
+#panel:not(.is-library) .g-group { max-width: 500px; }
+#panel:not(.is-library) .g-preview { left: 1076px; top: 40px; width: 800px; height: 450px; }
+#panel:not(.is-library) .g-body { top: 530px; height: 466px; }
+#panel:not(.is-library) .g-rows { height: 410px; }
+#panel:not(.is-library) .gi-title { font-size: 44px; }
+#panel:not(.is-library) .gi-time { white-space: normal; font-size: 22px; }
+#panel:not(.is-library) .gi-desc { -webkit-line-clamp: 3; }
+.g-preview-empty { margin-top: 166px; }
+.now-program { left: 348px; right: 16px; width: auto; }
+.now-label { position: absolute; left: 362px; top: 0; line-height: 52px; font-size: 22px; color: #a4b5ba; }
+#buffering.in-preview { right: 64px; top: 414px; }
+
+/* Mediathek: Kategorien links, Coverwand rechts. Vorschaufenster nur bei Live-TV. */
+.is-library .g-top { height: 140px; }
+.is-library .g-head { width: 1488px; }
+.is-library .g-group { max-width: 1300px; }
+.is-library .g-preview, .is-library .g-info { display: none; }
+.is-library .g-body { top: 140px; height: 856px; }
+.is-library .g-list { height: 100%; }
+.is-library .g-list.cover-grid { padding: 12px 24px; white-space: normal; font-size: 0; }
+.cover-card.lrow { width: 236px; height: 404px; margin-right: 24px; margin-bottom: 16px; }
+.cover-card.lrow:nth-child(6n), .cover-card.lrow:last-child { margin-right: 0; }
+.cover-art { width: 236px; height: 322px; }
+.cover-name { font-size: 24px; line-height: 30px; margin-top: 10px; }
+.cover-meta { font-size: 20px; line-height: 24px; margin-top: 4px; }
+.cover-badge { font-size: 17px; max-width: 210px; }
+.media-empty { padding: 80px 40px; font-size: 30px; color: #a4b5ba; line-height: 1.5; }
+.is-library.is-detail .g-top { height: 440px; }
+.is-library.is-detail .g-info { display: block; width: 1488px; }
+.is-library.is-detail .g-body { top: 440px; height: 556px; }
+.is-library.is-detail .gi-media { padding-left: 230px; }
+.is-library.is-detail .gi-poster { display: block; }
+.is-library.is-detail .gi-title { font-size: 46px; }
+.is-library.is-detail .gi-desc { max-width: 1240px; }
+
+/* 50/50: Sendername und laufende Sendung haben gleich viel Platz. */
+.g-ch { width: 792px; }
+.g-ch .name { white-space: normal; line-height: 30px; max-height: 60px; }
+.g-ch { display: flex; align-items: center; }
+.now-program { left: 792px; right: 0; }
+.now-label { left: 810px; }
+.sb-search { position: absolute; left: 20px; top: 216px; width: 272px; height: 56px; padding-left: 18px; text-align: left; border: 1px solid #34464e; border-radius: 10px; background: transparent; color: #c8d5d9; font-size: 23px; }
+.sb-search.is-focus, .home-head-right button.is-focus { background: #f3c56b; color: #152026; border-color: #f3c56b; }
+.sb-list { top: 290px; }
+.is-library.has-show .g-top { height: 440px; }
+.is-library.has-show .g-info { display: block; width: 1488px; }
+.is-library.has-show .g-body { top: 440px; height: 556px; }
+.is-library.has-show .gi-media { padding-left: 230px; }
+.is-library.has-show .gi-poster { display: block; }
+.is-library.has-show .gi-desc, .is-library.is-detail .gi-desc { -webkit-line-clamp: 3; }
+#search { position: absolute; left: 312px; top: 0; width: 1608px; height: 1080px; padding: 54px 60px; background: #101c21; z-index: 60; }
+#search h2 { font-size: 42px; margin-bottom: 24px; }
+#search-input { width: 100%; height: 76px; padding: 12px 24px; background: #0b1418; border: 2px solid #34464e; border-radius: 10px; color: #f3f5f2; font-size: 32px; }
+#search-input.is-focus { border-color: #f3c56b; outline: none; }
+#search-status { height: 56px; padding-top: 12px; font-size: 23px; color: #a4b5ba; }
+.search-row { position: relative; display: block; width: 100%; height: 132px; padding: 20px 24px 20px 116px; margin-bottom: 10px; background: #16272e; color: #f3f5f2; text-align: left; border: 2px solid transparent; border-radius: 10px; }
+.search-row.is-focus { border-color: #f3c56b; background: #20353d; }
+.search-row img { position: absolute; left: 18px; top: 8px; width: 76px; height: 110px; object-fit: contain; }
+.search-row strong { display: block; font-size: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-row span { display: block; color: #a4b5ba; font-size: 22px; margin-top: 12px; }
+.search-help { position: absolute; bottom: 28px; font-size: 22px; color: #a4b5ba; }
+.key-yellow { background: #f3c56b; width: 15px; min-width: 15px; height: 15px; border: 0; vertical-align: 0; }
+.sb-refresh { position: absolute; left: 20px; top: 286px; width: 272px; height: 56px; padding-left: 18px; text-align: left; border: 1px solid #34464e; border-radius: 10px; background: transparent; color: #c8d5d9; font-size: 23px; }
+.sb-refresh.is-focus { background: #f3c56b; color: #152026; border-color: #f3c56b; }
+.sb-list { top: 360px; }
+
+/* AVPlay liegt hinter der Weboberfläche. Vier einfache Flächen lassen das
+   Videofenster frei, ohne einen riesigen Schatten-Layer zu komponieren. */
+.g-preview { box-shadow: none; background: transparent; }
+.preview-mask { position: absolute; display: block; background: #101c21; pointer-events: none; }
+.mask-left { left: 0; top: 0; width: 1076px; height: 530px; }
+.mask-right { right: 0; top: 0; width: 44px; height: 530px; }
+.mask-top { left: 0; top: 0; width: 1920px; height: 40px; }
+.mask-bottom { left: 0; top: 490px; width: 1920px; height: 40px; }
+.is-library .preview-mask { display: none; }
+.login-server-choice { display: block; width: 100%; height: 58px; padding: 8px 18px; margin-bottom: 18px; border: 2px solid #34464e; border-radius: 10px; background: #16272e; color: #c8d5d9; font-size: 23px; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.login-server-choice.is-focus { border-color: #f3c56b; color: #f3c56b; }
+.has-discovery .wordmark { font-size: 84px; margin: 8px 0; }
+.has-discovery .login-lead { margin-bottom: 20px; }
+.has-discovery .field { margin-bottom: 14px; }
+#server-picker { position: absolute; left: 320px; top: 100px; width: 1280px; min-height: 720px; padding: 42px 48px; z-index: 80; border: 2px solid #34464e; border-radius: 18px; background: #101c21; box-shadow: 0 0 0 2400px rgba(0,0,0,.8); }
+#server-picker h2 { font-size: 42px; margin-bottom: 22px; }
+#server-picker:before { content: ''; position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; z-index: -1; }
+#server-picker p { font-size: 24px; line-height: 1.5; margin: 14px 0; color: #a4b5ba; }
+.server-option { display: block; width: 100%; height: 64px; margin-bottom: 8px; padding: 10px 20px; border: 2px solid #34464e; border-radius: 8px; text-align: left; background: #16272e; color: #f3f5f2; font-size: 28px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.server-option.is-focus { border-color: #f3c56b; background: #20353d; color: #f3c56b; }
+
+/* Trend on the TV home screen */
+.trend-sidebar { position:absolute; left:0; top:0; bottom:0; width:320px; background:#0b1418; padding:88px 22px; }
+.trend-sidebar button, #trend-detail button { display:block; width:100%; padding:17px 14px; margin:0 0 14px; border:2px solid #34464e; border-radius:12px; background:#16272e; color:#f3f5f2; font:inherit; text-align:left; }
+.trend-main { position:absolute; top:0; left:320px; right:0; bottom:0; overflow-y:auto; padding:38px 40px; }
+.trend-main h1 { font-size:46px; }
+#trend-source { color:#a4b5ba; font-size:21px; margin:4px 0 25px; }
+.trend-row { margin-bottom:26px; }
+.trend-row h2 { font-size:30px; margin-bottom:8px; }
+.trend-rail { display:flex; overflow-x:auto; padding:4px; }
+.trend-card { position:relative; flex:none; display:block; width:226px; margin-right:15px; border:2px solid #34464e; border-radius:12px; background:#16272e; color:#f3f5f2; text-align:left; overflow:hidden; }
+.trend-card img { display:block; width:100%; height:299px; object-fit:cover; }
+.trend-rank { position:absolute; top:242px; left:8px; color:#fff; font-size:51px; font-weight:700; text-shadow:0 2px 6px #000; }
+.trend-name { display:block; height:70px; padding:8px 10px; font-size:23px; line-height:1.1; overflow:hidden; }
+.trend-sidebar .is-focus, .trend-card.is-focus, #trend-detail .is-focus { border-color:#f3c56b; box-shadow:0 0 0 2px #f3c56b; }
+#trend-detail { position:absolute; top:280px; left:485px; width:950px; padding:35px; border:2px solid #34464e; border-radius:16px; background:#0b1418; box-shadow:0 0 0 2000px rgba(0,0,0,.65); }
+#trend-detail p { margin:15px 0 26px; color:#a4b5ba; }
+.action-bar { position:absolute; left:0; right:0; bottom:0; height:84px; padding:0 42px; display:flex; align-items:center; justify-content:space-between; background:#07172b; border-top:2px solid #436079; color:#fff; }
+.action-bar button { font:inherit; font-size:28px; font-weight:700; color:inherit; background:transparent; border:2px solid transparent; border-radius:9px; padding:8px 12px; }
+.action-bar button b { display:inline-block; min-width:46px; text-align:center; margin-right:10px; border:2px solid currentColor; border-radius:8px; }
+.action-bar button.is-focus { background:#fff39b; color:#101b2c; }
+.sb-list { top:148px; bottom:12px; }
+.trend-main,.trend-sidebar { bottom:84px; }
+.actions-focused .is-focus:not([data-action]) { outline-color:transparent; box-shadow:none; }
+
+.is-library.has-show .g-list { display:flex; padding:22px 24px; overflow:hidden; }
+.season-list { flex:0 0 230px; display:flex; flex-direction:column; gap:12px; padding-right:20px; border-right:2px solid #456b83; }
+.season-button { min-height:68px; padding:10px; border:2px solid #3984ba; border-radius:10px; background:#073965; color:#fff; font:inherit; font-size:26px; text-align:left; }
+.season-button.is-selected { background:#0865a4; }
+.season-button.is-focus, .episode-card.is-focus { border-color:#fff3a2; box-shadow:0 0 0 3px #fff3a2; }
+.episode-cards { display:flex; flex:1; gap:18px; padding-left:22px; overflow:hidden; align-items:flex-start; }
+.episode-card { flex:1 1 0; min-width:0; height:240px; border:2px solid #3984ba; border-radius:10px; overflow:hidden; background:#083b68; color:white; text-align:left; font:inherit; }
+.episode-picture { display:block; height:164px; overflow:hidden; background:#102637; }
+.episode-picture img { width:100%; height:100%; object-fit:cover; }
+.episode-caption { display:block; padding:10px; font-size:23px; line-height:28px; }
+
+.season-watched { display:block; margin-top:2px; font-size:17px; line-height:20px; color:#c8e5f6; }
+.episode-picture { position:relative; }
+.episode-watched { position:absolute; right:8px; top:8px; padding:5px 9px; border-radius:6px; background:#146b49; color:#fff; font-size:20px; font-weight:700; }
+.episode-progress { position:absolute; left:0; bottom:0; width:100%; height:9px; background:rgba(0,0,0,.65); }
+.episode-progress i { display:block; height:100%; background:#fff2a0; }
