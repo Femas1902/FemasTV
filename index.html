@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080, user-scalable=no">
+<title>FEMAS</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tv.css">
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+</head>
+<body>
+
+<object id="av-player" type="application/avplayer"></object>
+<video id="html5-player" autoplay></video>
+<div id="subs" class="hidden"></div>
+
+<section id="screen-login" class="screen hidden">
+  <div class="login-box">
+    <p class="eyebrow">DEIN FERNSEHEN. DEIN ZUHAUSE.</p>
+    <h1 class="wordmark"><img src="icon.png" class="brand-icon" alt="">FEMAS<span>TV</span></h1>
+    <p class="login-lead">Ein guter Abend beginnt hier.</p>
+    <button id="btn-server" class="login-server-choice hidden" type="button">Server auswählen</button>
+    <label class="field" id="f-user"><span>Benutzername</span><input id="in-user" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="field" id="f-pass"><span>Passwort</span><input id="in-pass" type="password" autocomplete="off"></label>
+    <button class="btn btn-wide" id="btn-login" type="button">IPTV verbinden</button>
+    <button class="login-secondary" id="btn-remember" type="button" aria-pressed="false">Zugang merken: Aus</button>
+    <button class="btn btn-wide btn-secondary" id="btn-nas" type="button">Nur meine Jellyfin-Mediathek öffnen</button>
+    <p class="login-error" id="login-error"></p>
+    <p class="login-server" id="login-server"></p>
+  </div>
+  <div class="login-story"><p class="eyebrow">ALLES AN EINEM ORT</p><h2>Live dabei.<br>Ganz bei dir.</h2><p>Deine Sender, Filme und Serien.<br>Mit einer Fernbedienung.</p><div class="source-labels"><span>LIVE-TV</span><span>IPTV</span><span>JELLYFIN</span></div></div>
+</section>
+
+<section id="screen-loading" class="screen hidden">
+  <div class="login-box">
+    <h1 class="wordmark wordmark-small">FEMAS</h1>
+    <p class="loading-text" id="loading-text">Senderliste wird geladen</p>
+    <div class="loading-bar"><i></i></div>
+  </div>
+</section>
+
+<section id="screen-home" class="screen hidden">
+  <header class="home-head"><div class="home-brand"><img src="icon.png" class="brand-icon" alt="">FEMAS<span>TV</span></div><div class="home-head-right"><span id="home-clock"></span></div></header>
+  <div class="home-intro"><p class="eyebrow">DEIN PROGRAMM. DEIN ABEND.</p><h1>Was möchtest du sehen?</h1></div>
+  <p class="home-section-label">DEIN FERNSEHEN</p>
+  <div class="home-primary" id="home-primary"></div>
+  <p class="home-section-label home-nas-label">DEINE MEDIATHEK ZU HAUSE</p>
+  <div class="home-nas" id="home-nas"></div>
+  <footer class="action-bar" id="home-actions" aria-label="Aktionen"></footer>
+</section>
+
+<!-- Programmführer: oben Infos + Vorschau, unten Zeitleisten-Raster bzw. Mediathek-Liste -->
+<section id="panel" class="hidden">
+  <div class="g-top">
+    <i class="preview-mask mask-left" aria-hidden="true"></i>
+    <i class="preview-mask mask-right" aria-hidden="true"></i>
+    <i class="preview-mask mask-top" aria-hidden="true"></i>
+    <i class="preview-mask mask-bottom" aria-hidden="true"></i>
+    <div class="g-head">
+      <span class="panel-brand">JETZT ENTDECKEN</span>
+      <span class="g-group" id="g-group"></span>
+      <span class="clock" id="clock"></span>
+    </div>
+    <div class="g-info" id="g-info"></div>
+    <div class="g-preview" id="g-preview"><p class="g-preview-empty" id="g-preview-empty">Deine Vorschau<br><span>Sender wählen und OK drücken</span></p></div>
+  </div>
+  <div class="g-body">
+    <div class="g-times" id="g-times"></div>
+    <div class="g-rows" id="g-rows"></div>
+    <div class="g-now" id="g-now"></div>
+    <div class="g-list hidden" id="g-list"></div>
+  </div>
+  <footer class="action-bar" aria-label="Aktionen" id="panel-hints"></footer>
+  <aside id="sidebar" class="hidden">
+    <div class="sb-brand"><img src="icon.png" class="brand-icon" alt="">FEMAS<span>TV</span><small>DEIN PROGRAMM.</small></div>
+    <div class="sb-list" id="list-cats"></div>
+  </aside>
+</section>
+
+<section id="infobar" class="hidden"></section>
+<section id="server-picker" class="hidden" aria-label="IPTV-Server auswählen">
+  <h2>IPTV-Server auswählen</h2>
+  <p>Die Liste wird ohne Zugangsdaten geladen. „Automatisch“ prüft beim Verbinden die freigegebenen Server der Reihe nach und stoppt beim ersten gültigen Zugang. Du kannst auch einen Server manuell wählen.</p>
+  <div id="server-options"></div><p id="server-status"></p>
+  <p>↑ ↓ Auswählen · OK Übernehmen · Zurück Abbrechen</p>
+</section>
+<section id="search" class="hidden" aria-label="Suche">
+  <h2 id="search-title">Filme und Serien suchen</h2>
+  <input id="search-input" type="text" placeholder="Titel eingeben" autocomplete="off" aria-label="Suchbegriff">
+  <p id="search-status"></p><div id="search-results"></div>
+  <p class="search-help">OK: Eingabe / Auswählen · ↓: Ergebnisse · Zurück: Schließen</p>
+</section>
+<section id="screen-trend" class="screen hidden" aria-label="Trend">
+  <aside class="trend-sidebar">
+    <button type="button" data-trend-type="movie">Top 10 Filme</button>
+    <button type="button" data-trend-type="tv">Top 10 Serien</button>
+  </aside>
+  <div class="trend-main">
+    <h1 id="trend-heading">Top 10 Filme</h1>
+    <p id="trend-source"></p>
+    <div id="trend-rows"></div>
+  </div>
+  <footer class="action-bar" id="trend-actions" aria-label="Aktionen"></footer>
+  <div id="trend-detail" class="hidden" role="dialog" aria-label="Titelinformationen">
+    <h2 id="trend-title"></h2>
+    <p id="trend-availability"></p>
+    <button type="button" id="trend-play" class="hidden">In Jellyfin öffnen</button>
+    <button type="button" id="trend-close">Zurück</button>
+  </div>
+</section>
+<section id="opts" class="hidden"></section>
+<div id="numinput" class="hidden"></div>
+<div id="buffering" class="hidden">Lädt</div>
+<div id="toast" class="hidden"></div>
+
+<section id="settings" class="hidden">
+  <div class="settings-box">
+    <h2 class="settings-title">Einstellungen</h2>
+    <div id="settings-info"></div>
+    <div id="settings-list"></div>
+  </div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/jellyfin.js"></script>
+<script src="js/player.js"></script>
+<script src="js/trend-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
